@@ -43,3 +43,35 @@ This device is equipped with a **SPI NAND Flash HeYangTek HYF1GQ4UTACAE** so bot
 <img width="612" height="720" alt="UARTBOOT1" src="https://github.com/user-attachments/assets/802c61ac-d8df-42b8-86b0-8fcf48da9b5e" />
 
 The modification that needs to be done is change both **STRAP_BOOT_MODE1** and **STRAP_BOOT_MODE0** from **1** to **0**
+
+## Usage
+
+By booting the device in UART Boot mode the BootROM of the device exposes a shell over UART with the following command set.
+
+<img width="400" height="124" alt="image" src="https://github.com/user-attachments/assets/19f04702-7764-49d0-a8aa-4798cd39c4b1" />
+<br/><br/>
+
+
+### BootROM dumping 
+
+By executing **```r 0 1000```** you get a printed output of the BootROM of the device 
+
+<img width="581" height="545" alt="image" src="https://github.com/user-attachments/assets/a1fc0feb-3064-4617-9e4d-154850769cbc" />
+
+
+### NAND dumping
+
+The U-Boot shipped with these devices ZTE has disabled the serial output.<br/>
+To perform SPI NAND or NAND dumping you must first load Stage1 bootloader for your device from UART via X-Modem and then load the patched U-Boot image.
+By using the patched U-Boot which enables serial output and bypasses the password set by ZTE (Boot4128s!) you can dump the SPI NAND or NAND chip of your device.<br/><br/>
+
+### Booting firmware images to RAM
+
+In order to boot a firmware image you must first load Stage1 bootloader for your device from UART via X-Modem and then load the patched U-Boot image. 
+You can load any firmware image from U-Boot to RAM so you can test OpenWRT or modded ZTE firmware without risking of bricking the device before flashing it.
+
+
+
+
+
+
